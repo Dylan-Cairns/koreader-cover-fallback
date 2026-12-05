@@ -7,8 +7,8 @@ it draws a typographic jacket for the current book and writes it to the same
 screensaver file.
 
 Books that do have a cover are left entirely to the stock plugin; Cover
-Fallback never overwrites a real cover. It is useful for generated EPUBs
-(reports, notes, clippings) and other books that ship without cover art.
+Fallback never overwrites a real cover. It is useful for EPUBs made from notes
+or documents, and for any other book that ships without cover art.
 
 ## The jacket
 
@@ -45,7 +45,7 @@ exists.
 ## Compatibility
 
 Tested with KOReader v2026.07.2 on a BOOX Go 6 (Android 11). On that device it
-was checked with report EPUBs without covers, a PDF, and across deep sleep and
+was checked with EPUBs that have no cover, a PDF, and across deep sleep and
 wake; books with real covers were left alone. The plugin uses KOReader's plugin
 and UI APIs rather than platform-specific services, but it has only been tested
 there, so re-check it after a KOReader upgrade.
