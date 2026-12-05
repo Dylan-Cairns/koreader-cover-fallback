@@ -1,5 +1,5 @@
 --[[--
-Fallback screensaver cover for books without embedded cover art.
+Fallback screensaver cover for books with no cover image.
 
 The stock coverimage plugin returns early when FileManagerBookInfo:getCoverImage()
 finds nothing, which leaves the previous book's cover on screen. This plugin
@@ -20,9 +20,9 @@ local lfs = require("libs/libkoreader-lfs")
 local util = require("util")
 local _ = require("gettext")
 
--- Typographic jacket, matched to the generated Chapman covers: warm cream,
--- dark ink, a hairline frame and a rule under the title. Screensaver covers are
--- 8-bit grayscale, so the colours here are luminances of that palette.
+-- Typographic jacket: warm cream, dark ink, a hairline frame and a rule under
+-- the title. Screensaver covers are 8-bit grayscale, so the colours here are
+-- luminances of that palette.
 local C_BG = Blitbuffer.Color8(0xEE)    -- cream paper (near-white)
 local C_INK = Blitbuffer.Color8(0x2C)   -- title
 local C_SOFT = Blitbuffer.Color8(0x4A)  -- author
@@ -173,7 +173,7 @@ function CoverFallback:authorText(props)
         return clean_text((author:gsub("[\r\n]+", " & ")))
     end
     local path = self.ui.document and self.ui.document.file or ""
-    -- Vault source notes: the author folder is the best attribution available.
+    -- Fall back to the author folder name under Sources/ when metadata has none.
     local author_dir = path:match("/Sources/([^/]+)/[^/]+$") or path:match("^Sources/([^/]+)/[^/]+$")
     if author_dir then
         return clean_text((author_dir:gsub("_", " ")))
